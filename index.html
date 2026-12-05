@@ -25,7 +25,7 @@
   <div class="faixa"><div class="w"><span>NeuroDynamics PD&amp;I · Laboratório de Pesquisa · UFMG</span><a href="https://neurodynamics.dev" rel="noopener">neurodynamics.dev</a></div></div>
   <header><div class="w"><img class="logo" src="https://brand.neurodynamics.dev/assets/logo-imagotipo-black.svg" alt="NeuroDynamics"><span class="sep" aria-hidden="true"></span><div><h1>Consulta de patrimônio</h1><p>Identificação e contato sobre os bens etiquetados da equipe.</p></div></div></header>
   <main class="w">
-    <section class="bloco no-print" id="f-bloco"><h2>Consultar item</h2><div class="corpo"><p>Informe o código impresso na etiqueta ou leia o QR Code com a câmera do celular.</p><form class="form" id="f" autocomplete="off"><div class="campo"><label for="codigo">Código do item</label><input id="codigo" name="codigo" maxlength="12" placeholder="ND-000001" autocapitalize="characters" required></div><button id="consultar" type="submit">Consultar</button></form><p class="erro" id="erro" role="alert"></p></div></section>
+    <section class="bloco no-print" id="f-bloco"><h2>Consultar item</h2><div class="corpo"><p>Informe o código impresso na etiqueta ou leia o QR Code com a câmera do celular.</p><form class="form" id="f" autocomplete="off"><div class="campo"><label for="codigo">Código do item</label><input id="codigo" name="codigo" maxlength="14" placeholder="7G3N-J4C8-XW5R" autocapitalize="characters" aria-describedby="codigo-dica" required><p class="dica" id="codigo-dica">12 letras ou números, em três grupos de quatro. As letras I, L, O e U não são usadas.</p></div><button id="consultar" type="submit">Consultar</button></form><p class="erro" id="erro" role="alert"></p></div></section>
     <section class="bloco" id="resultado-bloco" hidden aria-live="polite"><h2>Informações do item</h2><div class="corpo" id="resultado"></div></section>
     <section class="bloco sobre no-print"><h2>Sobre esta consulta</h2><div class="corpo"><ol><li>As etiquetas azuis e amarelas identificam itens que não são bens da UFMG.</li><li>A etiqueta laranja identifica um bem de outra organização sob guarda da NeuroDynamics.</li><li>Se a etiqueta estiver comprometida ou ilegível, registre o problema nesta página.</li></ol><p>A consulta exibe somente informações necessárias para identificar o item e entrar em contato com a equipe.</p></div></section>
   </main>
@@ -35,13 +35,15 @@
     const CONFIG={SUPABASE_URL:'https://rxzmkyjttzzpwtodqkve.supabase.co',SUPABASE_ANON_KEY:'sb_publishable_MJFR-aaQqTS1BthxYJG2kg_5XGhs9wg'};
     const sb=window.supabase?.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
     const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    const codigoLimpo=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,12);
-    $('#codigo').addEventListener('input',e=>{e.target.value=codigoLimpo(e.target.value);$('#erro').textContent='';});
+    const codigoCru=s=>String(s||'').toUpperCase().replace(/[^0-9A-Z]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1').slice(0,12);
+    const codigoLimpo=s=>{const x=codigoCru(s);return /^[0-9A-HJKMNP-TV-Z]{12}$/.test(x)?`${x.slice(0,4)}-${x.slice(4,8)}-${x.slice(8)}`:null;};
+    const codigoFormatado=s=>codigoCru(s).replace(/(.{4})(?=.)/g,'$1-');
+    $('#codigo').addEventListener('input',e=>{e.target.value=codigoFormatado(e.target.value);$('#erro').textContent='';});
     $('#f').addEventListener('submit',e=>{e.preventDefault();consultar();});
     const dataBR=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(s||''));return m?`${m[3]}/${m[2]}/${m[1]}`:'';};
     function selo(tipo,titulo,paragrafo,simbolo){return `<div class="selo ${tipo}"><span class="marca" aria-hidden="true">${simbolo}</span><div><h3>${titulo}</h3><p>${paragrafo}</p></div></div>`;}
     async function consultar(){
-      const cod=codigoLimpo($('#codigo').value);if(!/^ND-\d{6}$/.test(cod)){ $('#erro').textContent='O código deve ter o formato ND-000001.';$('#codigo').focus();return; }
+      const cod=codigoLimpo($('#codigo').value);if(!cod){ $('#erro').textContent='Informe 12 letras ou números válidos em três grupos de quatro. I, L, O e U não são usadas.';$('#codigo').focus();return; }
       const url=new URL(location.href);url.searchParams.set('codigo',cod);history.replaceState(null,'',url.pathname+url.search);
       $('#resultado-bloco').hidden=false;$('#resultado').innerHTML='<p class="vazio">Consultando…</p>';$('#consultar').disabled=true;
       try{if(!sb)throw new Error('não foi possível conectar ao SOMA');const {data,error}=await sb.rpc('patrimonio_consultar',{p_codigo:cod});if(error)throw error;desenhar(data,cod);}
@@ -61,7 +63,7 @@
       box.innerHTML=`${selo(custodia?'warn':'ok',custodia?'Bem de outra organização sob guarda da NeuroDynamics':'Item identificado',custodia?`Este item pertence a ${esc(i.organizacao||'outra organização')} e está sob guarda da NeuroDynamics.`:'Este item está identificado e registrado pela NeuroDynamics. Não é bem da UFMG.','✓')}${foto?`<img class="foto" src="${esc(foto)}" alt="Foto do item">`:''}<table class="ficha"><tbody>${linhas.map(([k,v])=>`<tr><th scope="row">${esc(k)}</th><td>${esc(v||'—')}</td></tr>`).join('')}</tbody></table>${contato?`<div class="contatos">${contato}</div>`:''}${i.danos?'<p class="small">O cadastro informa que o item apresenta danos.</p>':''}${i.observacoes?`<p class="small">${esc(i.observacoes)}</p>`:''}<div class="acoes no-print"><button onclick="window.print()">Imprimir ou salvar PDF</button><button class="sec" onclick="relatar('${esc(cod)}')">Relatar identificação comprometida</button></div><p class="status">Código: <span class="mono">${esc(cod)}</span> · Consulta atualizada.</p>`;
     }
     async function relatar(cod){const relato=prompt('Descreva o problema com a identificação (opcional):');if(relato===null)return;try{const {data,error}=await sb.rpc('patrimonio_identificacao_sinalizar',{p_codigo:cod,p_relato:relato});if(error)throw error;if(data?.status!=='ok')throw new Error(data?.status||'não foi possível enviar');$('#resultado').insertAdjacentHTML('afterbegin',selo('ok','Relato enviado','A equipe recebeu a notificação sobre a etiqueta.','✓'));}catch(e){$('#resultado').insertAdjacentHTML('afterbegin',selo('warn','Não foi possível enviar o relato',esc(e.message||'Tente novamente em instantes.'),'!'));}}
-    const inicial=new URL(location.href).searchParams.get('codigo');if(inicial){$('#codigo').value=codigoLimpo(inicial);consultar();}
+    const inicial=new URL(location.href).searchParams.get('codigo');if(inicial){$('#codigo').value=codigoFormatado(inicial);consultar();}
   </script>
 </body>
 </html>
