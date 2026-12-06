@@ -5,63 +5,190 @@
   <meta name="theme-color" content="#f5f5f2"><title>Patrimônio · NeuroDynamics</title>
   <meta name="description" content="Consulta pública de identificação dos bens da NeuroDynamics.">
   <style>
-    :root{color-scheme:light;--paper:#fff;--fundo:#f2f3f1;--ink:#202522;--muted:#5e6763;--line:#d7dcda;--blue:#125da0;--focus:#456f00;--warn:#9b4d00;--bad:#9c2e25;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--fundo)}
+    :root{color-scheme:light;--paper:#fff;--fundo:#f2f3f1;--ink:#202522;--muted:#5e6763;--line:#d7dcda;--blue:#125da0;--focus:#456f00;--warn:#9b4d00;--bad:#9c2e25;--azul:#10C0E0;--amarela:#FFD500;--vermelha:#FF2A1F;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--fundo)}
     *{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--fundo);line-height:1.5}
-    a{color:var(--blue)}button,input{font:inherit}button,.botao{border:1px solid var(--ink);background:var(--ink);color:white;padding:10px 17px;cursor:pointer;text-decoration:none;font-weight:700}button:hover,.botao:hover{background:#000}button:disabled{opacity:.55;cursor:wait}
+    a{color:var(--blue)}button,input,textarea{font:inherit}button,.botao{border:1px solid var(--ink);background:var(--ink);color:white;padding:10px 17px;cursor:pointer;text-decoration:none;font-weight:700}button:hover,.botao:hover{background:#000}button:disabled{opacity:.55;cursor:wait}button.sec{background:white;color:var(--ink)}button.sec:hover{background:#eef0ef}
     :focus-visible{outline:3px solid var(--focus);outline-offset:2px}.w{width:min(900px,100% - 32px);margin-inline:auto}
     .faixa{background:#202522;color:#f4f5f4;font-size:11px;letter-spacing:.06em;text-transform:uppercase}.faixa .w{display:flex;justify-content:space-between;gap:12px;padding:7px 0;flex-wrap:wrap}.faixa a{color:inherit}
     header{background:var(--paper);border-bottom:3px double var(--line)}header .w{display:flex;align-items:center;gap:18px;padding:20px 0}.logo{width:190px;max-height:44px;object-fit:contain;object-position:left center}.sep{align-self:stretch;width:1px;background:var(--line);flex:none}h1{font-size:23px;line-height:1.2;margin:0;color:var(--ink)}header p{margin:4px 0 0;color:var(--muted);font-size:13px}
     main{flex:1;padding:26px 0 42px}.bloco{background:var(--paper);border:1px solid var(--line);margin-bottom:18px}.bloco>h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:#e9ecea;border-bottom:1px solid var(--line);padding:9px 14px;margin:0}.corpo{padding:16px}
-    .form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;margin-top:16px}.campo label{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}.campo input{width:100%;border:1px solid #aeb7b2;background:#fff;padding:10px;font-family:monospace;font-size:18px;letter-spacing:.06em;text-transform:uppercase}.dica,.small{font-size:12px;color:var(--muted);margin-top:8px}.erro{min-height:1em;color:var(--bad);font-size:13px;margin-top:8px}.vazio{padding:9px 0;color:var(--muted)}
-    .selo{display:flex;align-items:flex-start;gap:12px;padding:14px;border:1px solid;margin-bottom:16px}.selo .marca{width:30px;height:30px;border:2px solid currentColor;display:grid;place-items:center;font-weight:bold;flex:none}.selo h3{font-size:15px;text-transform:uppercase;letter-spacing:.04em;margin:0}.selo p{font-size:13px;margin:3px 0 0;color:var(--ink)}.selo.ok{color:#2f6500;background:#f0f6e9;border-color:#afc991}.selo.warn{color:var(--warn);background:#fff5e9;border-color:#e5c18c}.selo.bad{color:var(--bad);background:#fff0ef;border-color:#dfaaa6}
-    .ficha{width:100%;border-collapse:collapse;font-size:14px}.ficha th,.ficha td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}.ficha th{width:31%;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:#f7f8f7}.mono{font-family:monospace;font-weight:700;letter-spacing:.05em}.foto{max-width:100%;max-height:400px;object-fit:contain;display:block;margin:0 auto 14px}.contatos{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.contato{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:10px 13px;border:1px solid var(--line);font-weight:700}.contato svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8}.acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}.acoes button.sec{background:white;color:var(--ink)}.status{font-size:12px;color:#65706b;margin-top:16px}
+    .form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;margin-top:16px}.campo label{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}.campo input,.campo textarea{width:100%;border:1px solid #aeb7b2;background:#fff;padding:10px}.campo input.codigo{font-family:monospace;font-size:18px;letter-spacing:.06em;text-transform:uppercase}.campo textarea{min-height:80px;resize:vertical}
+    .dica,.small{font-size:12px;color:var(--muted);margin-top:8px}.erro{min-height:1em;color:var(--bad);font-size:13px;margin-top:8px}.vazio{padding:9px 0;color:var(--muted)}
+    .selo{display:flex;align-items:flex-start;gap:12px;padding:14px;border:1px solid;margin-bottom:16px}.selo .marca{width:30px;height:30px;border:2px solid currentColor;display:grid;place-items:center;font-weight:bold;flex:none}.selo h3{font-size:15px;text-transform:uppercase;letter-spacing:.04em;margin:0}.selo p{font-size:13px;margin:3px 0 0;color:var(--ink)}.selo.ok{color:#2f6500;background:#f0f6e9;border-color:#afc991}.selo.warn{color:var(--warn);background:#fff5e9;border-color:#e5c18c}.selo.bad{color:var(--bad);background:#fff0ef;border-color:#dfaaa6}.selo.info{color:var(--blue);background:#eef5fb;border-color:#a9c6e2}
+    .cor{display:inline-block;width:12px;height:12px;border:1px solid rgba(0,0,0,.35);vertical-align:-1px;margin-right:6px}.cor.equipe{background:var(--azul)}.cor.pessoal{background:var(--amarela)}.cor.comodato{background:var(--vermelha)}
+    .ficha{width:100%;border-collapse:collapse;font-size:14px}.ficha th,.ficha td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}.ficha th{width:31%;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:#f7f8f7}.ficha td{white-space:pre-line}.mono{font-family:monospace;font-weight:700;letter-spacing:.05em}.foto{max-width:100%;max-height:400px;object-fit:contain;display:block;margin:0 auto 14px}
+    .contatos{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.contato{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:10px 13px;border:1px solid var(--line);font-weight:700}.contato svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8}
+    .acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}.status{font-size:12px;color:#65706b;margin-top:16px}
+    .relato{border:1px solid var(--line);background:#f7f8f7;padding:14px;margin-top:16px;display:grid;gap:12px}.relato h3{margin:0;font-size:14px}.opcoes{display:flex;flex-direction:column;gap:6px;font-size:14px}.opcoes label{display:flex;gap:8px;align-items:flex-start}
+    .historico{margin-top:22px}.historico h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}.historico ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}.historico li{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:6px 0 6px 12px;font-size:13px;position:relative}.historico li::before{content:'';position:absolute;left:-6px;top:12px;width:10px;height:10px;background:var(--paper);border:2px solid var(--muted);border-radius:50%}.historico li.ev-dano::before,.historico li.ev-desfazimento::before{border-color:var(--bad)}.historico li.ev-manutencao::before,.historico li.ev-calibracao::before{border-color:var(--blue)}.historico li.ev-inventario::before{border-color:#2f6500}.historico time{color:var(--muted);font-variant-numeric:tabular-nums}.historico b{margin-right:4px}
     .sobre ol{padding-left:20px;margin:0;display:flex;flex-direction:column;gap:6px;font-size:13px}.sobre p{font-size:12px;color:var(--muted);margin:12px 0 0}
     footer{background:var(--paper);border-top:1px solid var(--line);font-size:12px;color:var(--muted)}footer .w{padding:16px 0 20px;display:flex;flex-direction:column;gap:4px}footer b{color:var(--ink)}
     @media(max-width:600px){header .w{align-items:flex-start;gap:12px;flex-wrap:wrap}.logo{width:150px}.sep{display:none}.form{grid-template-columns:1fr}.form button{width:100%}.ficha th,.ficha td{display:block;width:100%;border-bottom:0}.ficha th{padding-bottom:2px}.ficha td{padding-top:2px;border-bottom:1px solid var(--line)}}
-    @media print{body{background:#fff}.faixa,.no-print,#f-bloco,.sobre,footer{display:none!important}.w{width:100%;margin:0}.bloco{border-color:#999;break-inside:avoid}main{padding:0}.corpo{padding:8px}.selo{print-color-adjust:exact;-webkit-print-color-adjust:exact}a{color:inherit;text-decoration:none}}
+    @media print{body{background:#fff}.faixa,.no-print,#f-bloco,.sobre,footer{display:none!important}.w{width:100%;margin:0}.bloco{border-color:#999;break-inside:avoid}main{padding:0}.corpo{padding:8px}.selo,.cor{print-color-adjust:exact;-webkit-print-color-adjust:exact}a{color:inherit;text-decoration:none}}
   </style>
 </head>
 <body>
   <div class="faixa"><div class="w"><span>NeuroDynamics PD&amp;I · Laboratório de Pesquisa · UFMG</span><a href="https://neurodynamics.dev" rel="noopener">neurodynamics.dev</a></div></div>
-  <header><div class="w"><img class="logo" src="https://brand.neurodynamics.dev/assets/logo-imagotipo-black.svg" alt="NeuroDynamics"><span class="sep" aria-hidden="true"></span><div><h1>Consulta de patrimônio</h1><p>Identificação e contato sobre os bens etiquetados da equipe.</p></div></div></header>
+  <header><div class="w"><img class="logo" src="https://brand.neurodynamics.dev/assets/logo-imagotipo-black.svg" alt="NeuroDynamics"><span class="sep" aria-hidden="true"></span><div><h1>Consulta de patrimônio</h1><p>Identificação, contato e histórico dos bens da equipe.</p></div></div></header>
   <main class="w">
-    <section class="bloco no-print" id="f-bloco"><h2>Consultar item</h2><div class="corpo"><p>Informe o código impresso na etiqueta ou leia o QR Code com a câmera do celular.</p><form class="form" id="f" autocomplete="off"><div class="campo"><label for="codigo">Código do item</label><input id="codigo" name="codigo" maxlength="12" placeholder="ND-000001" autocapitalize="characters" required></div><button id="consultar" type="submit">Consultar</button></form><p class="erro" id="erro" role="alert"></p></div></section>
-    <section class="bloco" id="resultado-bloco" hidden aria-live="polite"><h2>Informações do item</h2><div class="corpo" id="resultado"></div></section>
-    <section class="bloco sobre no-print"><h2>Sobre esta consulta</h2><div class="corpo"><ol><li>As etiquetas azuis e amarelas identificam itens que não são bens da UFMG.</li><li>A etiqueta laranja identifica um bem de outra organização sob guarda da NeuroDynamics.</li><li>Se a etiqueta estiver comprometida ou ilegível, registre o problema nesta página.</li></ol><p>A consulta exibe somente informações necessárias para identificar o item e entrar em contato com a equipe.</p></div></section>
+    <section class="bloco no-print" id="f-bloco"><h2>Consultar bem</h2><div class="corpo"><p>Informe o código do ID (a etiqueta colada no bem) ou leia o QR Code com a câmera do celular.</p><form class="form" id="f" autocomplete="off" novalidate><div class="campo"><label for="codigo">Código do ID</label><input class="codigo" id="codigo" name="codigo" maxlength="10" placeholder="K394TW-9" autocapitalize="characters" spellcheck="false" required></div><button id="consultar" type="submit">Consultar</button></form><p class="erro" id="erro" role="alert"></p></div></section>
+    <section class="bloco" id="resultado-bloco" hidden aria-live="polite"><h2>Informações do bem</h2><div class="corpo" id="resultado"></div></section>
+    <section class="bloco sobre no-print"><h2>Sobre esta consulta</h2><div class="corpo"><ol><li><span class="cor equipe"></span>O ID azul identifica um bem da equipe; <span class="cor pessoal"></span>o amarelo, um bem pessoal de um membro. Nenhum dos dois é bem da UFMG.</li><li><span class="cor comodato"></span>O ID vermelho identifica um objeto de outra organização sob guarda da NeuroDynamics.</li><li>Cada bem tem um registro (PAT-0042). Um bem de várias peças pode ter um ID em cada peça, e um ID trocado continua informando qual é o novo.</li><li>Se o ID estiver danificado, ilegível ou colado no objeto errado, ou se você encontrou um bem perdido, avise a equipe por esta página.</li></ol><p>A consulta exibe somente as informações necessárias para identificar o bem e entrar em contato com a equipe.</p></div></section>
   </main>
   <footer><div class="w"><span><b>NeuroDynamics PD&amp;I</b> · Laboratório de Engenharia Biomédica e Laboratório de Bioengenharia · Escola de Engenharia da Universidade Federal de Minas Gerais</span><span>Dúvidas: <a href="https://neurodynamics.dev" rel="noopener">neurodynamics.dev</a>.</span></div></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script>
-    const CONFIG={SUPABASE_URL:'https://rxzmkyjttzzpwtodqkve.supabase.co',SUPABASE_ANON_KEY:'sb_publishable_MJFR-aaQqTS1BthxYJG2kg_5XGhs9wg'};
+    const CONFIG={SUPABASE_URL:'https://rxzmkyjttzzpwtodqkve.supabase.co',SUPABASE_ANON_KEY:'sb_publishable_MJFR-aaQqTS1BthxYJG2kg_5XGhs9wg',DOC_NRO:'https://membro.neurodynamics.dev/doc-nro.js',URL:'https://patrimonio.neurodynamics.dev'};
     const sb=window.supabase?.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
     const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    const codigoLimpo=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,12);
-    $('#codigo').addEventListener('input',e=>{e.target.value=codigoLimpo(e.target.value);$('#erro').textContent='';});
+
+    /* O código: uma letra, três números, duas letras, o hífen e o dígito
+       verificador (K394TW-9), sem os caracteres que se confundem. É o
+       mesmo cálculo de patrimonio_codigo_normalizar() no banco. Os códigos
+       antigos (ND-000001) continuam valendo. */
+    const LETRAS='ACEFHJKMNPRTWXY', DIGITOS='234679';
+    function normalizar(txt){
+      const x=String(txt||'').toUpperCase().replace(/[^0-9A-Z]/g,'');
+      if(/^ND\d{6}$/.test(x))return `ND-${x.slice(2)}`;
+      if(!/^[ACEFHJKMNPRTWXY][234679]{3}[ACEFHJKMNPRTWXY]{2}[234679]$/.test(x))return null;
+      let s=0;for(let i=0;i<6;i++)s+=(i+1)*([0,4,5].includes(i)?LETRAS:DIGITOS).indexOf(x[i]);s%=17;
+      return s<=5&&DIGITOS[s]===x[6]?`${x.slice(0,6)}-${x[6]}`:null;
+    }
+    /* enquanto digita: maiúsculas e o hífen no lugar */
+    function mascara(txt){const x=String(txt||'').toUpperCase().replace(/[^0-9A-Z]/g,'').slice(0,8);if(/^ND/.test(x))return x.length>2?`ND-${x.slice(2)}`:x;return x.length>6?`${x.slice(0,6)}-${x.slice(6,7)}`:x;}
+
+    $('#codigo').addEventListener('input',e=>{e.target.value=mascara(e.target.value);$('#erro').textContent='';});
     $('#f').addEventListener('submit',e=>{e.preventDefault();consultar();});
     const dataBR=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(s||''));return m?`${m[3]}/${m[2]}/${m[1]}`:'';};
+    const TIPO={equipe:'Bem da equipe',pessoal:'Bem pessoal',comodato:'Objeto sob guarda (comodato)'};
+    const COR={equipe:'azul',pessoal:'amarelo',comodato:'vermelho'};
+    const ESTADO={ativo:'Em operação',pendente:'Cadastro aguardando aprovação',manutencao:'Inativo, aguardando manutenção',perdido:'Dado como perdido'};
+    const EVENTO={cadastro:'Cadastro',aprovacao:'Aprovação',id:'ID',etiqueta:'ID',conjunto:'Conjunto',movimentacao:'Movimentação',responsavel:'Responsável',posse:'Posse',local:'Local',estado:'Situação',dano:'Dano',manutencao:'Manutenção',calibracao:'Calibração',inventario:'Inventário',comentario:'Comentário',desfazimento:'Desfazimento'};
+    const momento=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'});};
+    const historico=h=>(h||[]).length?`<section class="historico"><h3>Histórico</h3><ol>${h.map(e=>`<li class="ev-${esc(e.tipo)}"><time>${esc(momento(e.em))}</time><span><b>${esc(EVENTO[e.tipo]||e.tipo)}</b> ${esc(e.texto)}</span></li>`).join('')}</ol></section>`:'';
     function selo(tipo,titulo,paragrafo,simbolo){return `<div class="selo ${tipo}"><span class="marca" aria-hidden="true">${simbolo}</span><div><h3>${titulo}</h3><p>${paragrafo}</p></div></div>`;}
+    let atual=null; /* {codigo, item} da última consulta */
+
     async function consultar(){
-      const cod=codigoLimpo($('#codigo').value);if(!/^ND-\d{6}$/.test(cod)){ $('#erro').textContent='O código deve ter o formato ND-000001.';$('#codigo').focus();return; }
-      const url=new URL(location.href);url.searchParams.set('codigo',cod);history.replaceState(null,'',url.pathname+url.search);
+      const bruto=$('#codigo').value, cod=normalizar(bruto);
+      if(!cod){$('#erro').textContent=bruto.trim()?'Este código não existe. Confira as letras e os números: o código tem uma letra, três números, duas letras, o hífen e um dígito (por exemplo, K394TW-9).':'Informe o código da etiqueta.';$('#codigo').focus();return;}
+      $('#codigo').value=cod;
+      history.replaceState(null,'',`/?codigo=${encodeURIComponent(cod)}`);
       $('#resultado-bloco').hidden=false;$('#resultado').innerHTML='<p class="vazio">Consultando…</p>';$('#consultar').disabled=true;
       try{if(!sb)throw new Error('não foi possível conectar ao SOMA');const {data,error}=await sb.rpc('patrimonio_consultar',{p_codigo:cod});if(error)throw error;desenhar(data,cod);}
-      catch(e){$('#resultado').innerHTML=selo('warn','Consulta indisponível',`Não foi possível consultar o item agora (${esc(e.message||'erro de rede')}). Tente novamente em instantes.`,'!');}
+      catch(e){$('#resultado').innerHTML=selo('warn','Consulta indisponível',`Não foi possível consultar o bem agora (${esc(e.message||'erro de rede')}). Tente novamente em instantes.`,'!');}
       finally{$('#consultar').disabled=false;$('#resultado-bloco').scrollIntoView({behavior:'smooth',block:'start'});}
     }
     function icone(nome){return nome==='mail'?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m4 7 8 6 8-6"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-5.3A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8 8.2c.5 2.5 2.3 4.3 4.8 4.8"/></svg>';}
+    const linkCodigo=c=>c?`<a class="mono" href="/?codigo=${encodeURIComponent(c)}">${esc(c)}</a>`:'<span class="small">sem ID</span>';
+
     function desenhar(d,cod){
-      const box=$('#resultado');if(!d||d.status==='nao_encontrado'){box.innerHTML=selo('bad','Item não encontrado',`Nenhum item ativo usa o código ${esc(cod)}. Confira a etiqueta.`,'×');return;}
-      if(d.status==='nao_vinculada'){box.innerHTML=selo('warn','Etiqueta em estoque','Esta etiqueta ainda não foi vinculada a um item. Entre em contato com a NeuroDynamics.','!');return;}
-      if(d.status==='identificacao_comprometida'){box.innerHTML=selo('warn','Identificação comprometida','Esta etiqueta foi sinalizada e não deve ser usada para identificar o item. A equipe está providenciando outra etiqueta.','!')+`<button class="btn" onclick="relatar('${esc(cod)}')">Relatar problema com a etiqueta</button>`;return;}
+      const box=$('#resultado');atual={codigo:(d&&d.codigo)||cod,item:null};
+      if(!d||d.status==='invalido'){box.innerHTML=selo('bad','Código inválido',`O código ${esc(cod)} não existe. Confira as letras e os números do ID.`,'×');return;}
+      if(d.status==='nao_encontrado'){box.innerHTML=selo('bad','Bem não encontrado',`Nenhum bem usa o código ${esc(cod)}. Confira o ID.`,'×');return;}
+      if(d.status==='nao_vinculada'){
+        box.innerHTML=selo('info','Código ainda não atribuído',`O código <span class="mono">${esc(atual.codigo)}</span> é válido, mas ainda não foi atribuído a nenhum bem no SOMA.`,'i')
+          +`<p>Se este ID já está colado em um objeto, o código foi associado a ele, mas a associação não foi registrada no SOMA. Avise a equipe para que o registro seja concluído.</p>`
+          +formRelato('outro','O ID está colado em um objeto, mas o código não foi registrado no SOMA. Objeto: ');return;}
+      if(d.status==='identificacao_comprometida'){
+        box.innerHTML=selo('warn','ID substituído',`O ID ${esc(atual.codigo)} não identifica mais o bem.`,'!')
+          +(d.nova?`<p>O bem recebeu um novo ID: ${linkCodigo(d.nova)}. Se o antigo ainda estiver colado nele, pode ser retirado.</p>`:'<p>A equipe está providenciando um novo ID para o bem.</p>')
+          +formRelato('outro');return;}
+      if(d.status==='id_retirado'){
+        box.innerHTML=selo('warn','ID retirado',`O ID ${esc(atual.codigo)} foi retirado do bem que identificava e não vale mais.`,'!')
+          +'<p>Se ele ainda está colado em algum objeto, avise a equipe.</p>'+formRelato('outro','O ID retirado ainda está colado em: ');return;}
+      if(d.status==='desfeito'&&d.item){
+        const x=d.item;
+        box.innerHTML=selo('info','Bem desfeito',`${esc(x.descricao)} (registro <span class="mono">${esc(x.registro)}</span>) saiu do patrimônio da NeuroDynamics em ${esc(dataBR(x.desfeito_em))}: ${esc(x.forma_txt||'desfazimento')}.`,'i')
+          +`<table class="ficha"><tbody><tr><th scope="row">Forma</th><td>${esc(x.forma_txt||'—')}</td></tr><tr><th scope="row">Motivo</th><td>${esc(x.motivo||'—')}</td></tr></tbody></table>`
+          +historico(x.historico)+`<div class="acoes no-print"><button class="sec" onclick="abrirRelato('outro')">Avisar a equipe</button></div><div id="relato-slot"></div>`;return;}
       if(d.status!=='ok'||!d.item){box.innerHTML=selo('warn','Consulta indisponível','Não foi possível obter os dados do item. Tente novamente em instantes.','!');return;}
-      const i=d.item, custodia=i.tipo==='custodia';
+      const i=d.item;atual.item=i;atual.codigo=i.codigo||cod;
+      const ids=i.ids||[],manut=i.estado==='manutencao',calVenc=i.calibracao_validade&&i.calibracao_validade<new Date().toISOString().slice(0,10);
+      const comodato=i.tipo==='comodato', pessoal=i.tipo==='pessoal', perdido=i.estado==='perdido';
       const foto=i.foto_path?sb.storage.from('patrimonio').getPublicUrl(i.foto_path).data.publicUrl:'';
-      const linhas=[['Descrição',i.descricao],['Localização',i.local],['Responsável',i.responsavel],['SME',i.sme],...(i.origem?[['Origem',i.origem]]:[]),...(custodia?[['Proprietário',i.organizacao],['Número patrimonial',i.numero_patrimonio],['Instruções de guarda',i.instrucoes_guarda],['Data de retorno',i.retorno_em?dataBR(i.retorno_em):'Indefinida']]:[])];
-      const contato=`${i.email?`<a class="contato" href="mailto:${esc(i.email)}" aria-label="Enviar e-mail">${icone('mail')} Enviar e-mail</a>`:''}${i.telefone?`<a class="contato" href="https://wa.me/${String(i.telefone).replace(/\D/g,'')}" target="_blank" rel="noopener" aria-label="Entrar em contato pelo WhatsApp">${icone('chat')} WhatsApp</a>`:''}`;
-      box.innerHTML=`${selo(custodia?'warn':'ok',custodia?'Bem de outra organização sob guarda da NeuroDynamics':'Item identificado',custodia?`Este item pertence a ${esc(i.organizacao||'outra organização')} e está sob guarda da NeuroDynamics.`:'Este item está identificado e registrado pela NeuroDynamics. Não é bem da UFMG.','✓')}${foto?`<img class="foto" src="${esc(foto)}" alt="Foto do item">`:''}<table class="ficha"><tbody>${linhas.map(([k,v])=>`<tr><th scope="row">${esc(k)}</th><td>${esc(v||'—')}</td></tr>`).join('')}</tbody></table>${contato?`<div class="contatos">${contato}</div>`:''}${i.danos?'<p class="small">O cadastro informa que o item apresenta danos.</p>':''}${i.observacoes?`<p class="small">${esc(i.observacoes)}</p>`:''}<div class="acoes no-print"><button onclick="window.print()">Imprimir ou salvar PDF</button><button class="sec" onclick="relatar('${esc(cod)}')">Relatar identificação comprometida</button></div><p class="status">Código: <span class="mono">${esc(cod)}</span> · Consulta atualizada.</p>`;
+      const mov=i.movimentacao;
+      const local=mov?`${mov.local||''} (em movimentação até ${dataBR(mov.prazo)}${mov.responsavel?`, com ${mov.responsavel}`:''}; local de origem: ${i.local||'não informado'})`:i.local;
+      const linhas=[
+        ['Registro',`<span class="mono">${esc(i.registro||'')}</span>`,true],
+        ['ID consultado',`<span class="cor ${esc(i.tipo)}"></span><span class="mono">${esc(atual.codigo)}</span> (${COR[i.tipo]||''})${i.parte?`, na peça: ${esc(i.parte)}`:''}`,true],
+        ...(ids.length>1?[['Todos os IDs do bem',ids.map(x=>`${x.codigo===atual.codigo?`<span class="mono">${esc(x.codigo)}</span>`:linkCodigo(x.codigo)}${x.parte?` (${esc(x.parte)})`:''}`).join('<br>'),true]]:[]),
+        ['Tipo',TIPO[i.tipo]||i.tipo],['Descrição',i.descricao],['Situação',ESTADO[i.estado]||i.estado],['Localização',local],
+        [pessoal?'Proprietário':'Responsável',i.responsavel||'Sem responsável definido'],
+        ['Especialista (SME)',i.sme],
+        ...(i.tipo==='equipe'&&i.origem?[['Origem do recurso',i.origem]]:[]),
+        ...(comodato?[['Proprietário',i.organizacao],['Número patrimonial',i.numero_patrimonio],['Instruções de guarda',i.instrucoes_guarda],['Devolução',i.retorno_em?dataBR(i.retorno_em):'Prazo indeterminado']]:[]),
+        ...(i.principal?[['Acessório de',`${linkCodigo(i.principal.codigo)} ${esc(i.principal.descricao)} <span class="small">(${esc(i.principal.registro||'')})</span>`,true]]:[]),
+        ...((i.acessorios||[]).length?[['Acessórios',i.acessorios.map(a=>`${linkCodigo(a.codigo)} ${esc(a.descricao)} <span class="small">(${esc(a.registro||'')})</span>`).join('<br>'),true]]:[]),
+        ...(i.calibracao_validade?[['Calibração',`Válida até ${esc(dataBR(i.calibracao_validade))}${calVenc?' <b style="color:var(--bad)">(vencida)</b>':''}`,true]]:[]),
+        ...(i.danos?[['Danos','O cadastro registra danos no item.']]:[]),
+        ...(i.observacoes?[['Observações',i.observacoes]]:[])
+      ];
+      const contato=`${i.email?`<a class="contato" href="mailto:${esc(i.email)}?subject=${encodeURIComponent(`Patrimônio ${atual.codigo}`)}">${icone('mail')} E-mail</a>`:''}${i.telefone?`<a class="contato" href="https://wa.me/${esc(whats(i.telefone))}?text=${encodeURIComponent(`Olá! Sobre o item ${atual.codigo} (${i.descricao||''}) da NeuroDynamics: `)}" target="_blank" rel="noopener">${icone('chat')} WhatsApp</a>`:''}`;
+      const cab=perdido?selo('bad','Bem dado como perdido','A equipe procura este bem. Se você o encontrou, entre em contato ou avise por esta página.','!')
+        :comodato?selo('warn','Objeto sob guarda da NeuroDynamics',`Este objeto pertence a ${esc(i.organizacao||'outra organização')} e está sob guarda da NeuroDynamics. Não é bem da UFMG.`,'✓')
+        :manut?selo('warn','Bem em manutenção',`${pessoal?'Bem pessoal de um membro da equipe':'Bem da equipe'}, registrado pela NeuroDynamics, inativo até a manutenção. Não é bem da UFMG.`,'!')
+        :selo('ok','Bem identificado',`${pessoal?'Bem pessoal de um membro da equipe':'Bem da equipe'}, registrado pela NeuroDynamics. Não é bem da UFMG.`,'✓');
+      const pend=(i.estado==='pendente'?'<p class="small">O cadastro deste bem aguarda aprovação da coordenação.</p>':'')
+        +(manut?'<p class="small"><b>Bem inativo, aguardando manutenção.</b> Não deve ser usado até a manutenção ser registrada.</p>':'');
+      box.innerHTML=`${cab}${pend}${foto?`<img class="foto" src="${esc(foto)}" alt="Foto do item">`:''}<table class="ficha"><tbody>${linhas.map(([k,v,html])=>`<tr><th scope="row">${esc(k)}</th><td>${html?v:esc(v||'—')}</td></tr>`).join('')}</tbody></table>${contato?`<div class="contatos">${contato}</div>`:''}<div class="acoes no-print"><button id="pdf" onclick="pdf()">Baixar PDF</button><button class="sec" onclick="abrirRelato('${perdido?'encontrado':'comprometida'}')">${perdido?'Encontrei este bem':'Avisar sobre o ID'}</button></div><div id="relato-slot"></div>${historico(i.historico)}<p class="status">Consulta em ${new Date().toLocaleString('pt-BR')}.</p>`;
     }
-    async function relatar(cod){const relato=prompt('Descreva o problema com a identificação (opcional):');if(relato===null)return;try{const {data,error}=await sb.rpc('patrimonio_identificacao_sinalizar',{p_codigo:cod,p_relato:relato});if(error)throw error;if(data?.status!=='ok')throw new Error(data?.status||'não foi possível enviar');$('#resultado').insertAdjacentHTML('afterbegin',selo('ok','Relato enviado','A equipe recebeu a notificação sobre a etiqueta.','✓'));}catch(e){$('#resultado').insertAdjacentHTML('afterbegin',selo('warn','Não foi possível enviar o relato',esc(e.message||'Tente novamente em instantes.'),'!'));}}
-    const inicial=new URL(location.href).searchParams.get('codigo');if(inicial){$('#codigo').value=codigoLimpo(inicial);consultar();}
+    /* o WhatsApp precisa do DDI: os números do Brasil vêm sem ele */
+    function whats(t){const n=String(t||'').replace(/\D/g,'');return n.length<=11?`55${n}`:n;}
+
+    /* ---------- aviso à equipe ---------- */
+    function formRelato(tipo,texto=''){
+      return `<form class="relato no-print" id="relato" onsubmit="event.preventDefault();enviarRelato()"><h3>Avisar a equipe</h3>
+        <div class="opcoes" role="radiogroup" aria-label="Assunto">
+          <label><input type="radio" name="rtipo" value="comprometida" ${tipo==='comprometida'?'checked':''}> O ID está danificado, ilegível ou no objeto errado</label>
+          <label><input type="radio" name="rtipo" value="encontrado" ${tipo==='encontrado'?'checked':''}> Encontrei este bem fora do lugar</label>
+          <label><input type="radio" name="rtipo" value="outro" ${tipo==='outro'?'checked':''}> Outro assunto</label></div>
+        <div class="campo"><label for="rtexto">O que aconteceu</label><textarea id="rtexto" maxlength="1000">${esc(texto)}</textarea></div>
+        <div class="campo"><label for="rcontato">Seu contato (opcional)</label><input id="rcontato" maxlength="200" placeholder="E-mail ou telefone, para a equipe responder"></div>
+        <div class="acoes" style="margin-top:0"><button id="renviar" type="submit">Enviar aviso</button></div><p class="erro" id="rerro" role="alert"></p></form>`;
+    }
+    function abrirRelato(tipo){const s=$('#relato-slot');if(!s)return;if(!$('#relato'))s.innerHTML=formRelato(tipo);$('#rtexto').focus();}
+    async function enviarRelato(){
+      const tipo=document.querySelector('input[name=rtipo]:checked')?.value||'outro', relato=$('#rtexto').value.trim(), contato=$('#rcontato').value.trim();
+      if(!relato&&tipo!=='comprometida'){$('#rerro').textContent='Descreva brevemente o que aconteceu.';$('#rtexto').focus();return;}
+      $('#renviar').disabled=true;$('#rerro').textContent='';
+      try{
+        const {data,error}=await sb.rpc('patrimonio_identificacao_sinalizar',{p_codigo:atual.codigo,p_relato:relato||null,p_tipo:tipo,p_contato:contato||null});if(error)throw error;
+        const st=data?.status;
+        if(st==='limite')throw new Error('Já recebemos vários avisos sobre este ID. Tente novamente mais tarde ou use o e-mail da equipe.');
+        if(st==='nao_encontrado')throw new Error('Este código não consta nos lotes de IDs gerados pelo SOMA. Confira o código digitado.');
+        if(st!=='ok')throw new Error('Não foi possível enviar o aviso.');
+        $('#relato').outerHTML=selo('ok','Aviso enviado','A coordenação da equipe recebeu o aviso. Obrigado!','✓');
+      }catch(e){$('#rerro').textContent=e.message||'Não foi possível enviar o aviso. Tente novamente em instantes.';$('#renviar').disabled=false;}
+    }
+
+    /* ---------- PDF: a mesma ficha do SOMA ---------- */
+    function carregar(src){return new Promise((ok,falha)=>{if(document.querySelector(`script[src="${src}"]`)&&window.DocNRO)return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>falha(new Error('não carregou o gerador de PDF'));document.head.appendChild(s);});}
+    async function fotoDados(url){
+      const b=await (await fetch(url)).blob(), img=await createImageBitmap(b), k=Math.min(1,1000/Math.max(img.width,img.height));
+      const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+      const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+      return {dados:c.toDataURL('image/jpeg',.85),w:c.width,h:c.height};
+    }
+    async function pdf(){
+      const i=atual?.item;if(!i)return;const bt=$('#pdf');bt.disabled=true;
+      try{
+        if(!window.DocNRO)await carregar(CONFIG.DOC_NRO);
+        await DocNRO.precisa();
+        let foto=null;if(i.foto_path){try{foto=await fotoDados(sb.storage.from('patrimonio').getPublicUrl(i.foto_path).data.publicUrl);}catch{}}
+        const mov=i.movimentacao?{estado:'aprovada',local_destino:i.movimentacao.local,prazo_ate:i.movimentacao.prazo}:null;
+        const doc=DocNRO.fichaPatrimonio({...i,codigo:atual.codigo,movimentacao:mov},{foto,url:`${CONFIG.URL}/${atual.codigo}`});
+        DocNRO.baixar(doc,`Patrimônio ${i.registro||atual.codigo} ${i.descricao||''}.pdf`.replace(/\s+/g,' '));
+      }catch(e){alert(`Não foi possível gerar o PDF: ${e.message||e}. Use a impressão do navegador para salvar a página em PDF.`);}
+      finally{bt.disabled=false;}
+    }
+
+    /* o QR leva a patrimonio.neurodynamics.dev/K394TW-9: o 404.html
+       devolve para cá com ?codigo= (e aceita também o caminho direto) */
+    (function(){
+      const u=new URL(location.href), q=u.searchParams.get('codigo')||decodeURIComponent(u.pathname.replace(/^\/+|\/+$/g,''));
+      if(q&&q!=='index.html'){$('#codigo').value=mascara(q);consultar();}
+    })();
   </script>
 </body>
 </html>
